@@ -1,7 +1,10 @@
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
-from .models import Vehicle
-from .serializers import VehicleSerializer
+from .models import Vehicle, MaintenanceRecord
+from .serializers import (
+    VehicleSerializer,
+    MaintenanceRecordSerializer
+)
 
 
 class VehicleViewSet(viewsets.ModelViewSet):
@@ -55,3 +58,14 @@ class VehicleViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         serializer.save()
         self.calculate_risk(serializer)
+
+
+# Maintenance Management API
+class MaintenanceRecordViewSet(viewsets.ModelViewSet):
+
+    queryset = MaintenanceRecord.objects.select_related(
+        'vehicle'
+    ).order_by('-scheduled_date')
+
+    serializer_class = MaintenanceRecordSerializer
+    permission_classes = [IsAuthenticated]

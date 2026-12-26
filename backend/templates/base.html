@@ -1,0 +1,82 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{% block title %}SafeHaul AI{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=5" />
+
+    {% block extra_css %}{% endblock %}
+  </head>
+
+  <body class="{% block body_class %}{% endblock %}">
+    <header>
+      <nav class="navbar">
+        <div class="logo">SafeHaul AI</div>
+
+        <ul class="nav-links">
+          <li>
+            <a
+              href="{% url 'home' %}"
+              class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+            >
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="{% url 'dashboard' %}"
+              class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+            >
+              Dashboard
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="{% url 'vehicles' %}"
+              class="{% if request.resolver_match.url_name == 'vehicles' %}active{% endif %}"
+            >
+              Vehicles
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="{% url 'risk-analysis' %}"
+              class="{% if request.resolver_match.url_name == 'risk-analysis' %}active{% endif %}"
+            >
+              Risk Analysis
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="{% url 'maintenance' %}"
+              class="{% if request.resolver_match.url_name == 'maintenance' %}active{% endif %}"
+            >
+              Maintenance
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="{% url 'about' %}"
+              class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+            >
+              About
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    {% block content %} {% endblock %} {% block extra_js %}{% endblock %}
+  </body>
+</html>

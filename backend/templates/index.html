@@ -1,89 +1,63 @@
-{% load static %}
+{% extends 'base.html' %}
+{% load static %} {% block title %}Home | SafeHaulAI{%endblock %}
+{% block body_class %}home-page{% endblock %}
+{% block content%}
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Intelligent Fleet Safety Management</h1>
 
-    <title>SafeHaul AI</title>
+      <p>
+        SafeHaul AI helps monitor vehicles, predict safety risks, manage
+        maintenance, and improve fleet operations.
+      </p>
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
-  </head>
+      <div class="hero-buttons">
+        <a href="{% url 'dashboard' %}" class="btn-primary"> Get Started </a>
 
-  <body class="home-page">
-    <header>
-      <nav class="navbar">
-        <div class="logo">SafeHaul AI</div>
+        <a href="#features" class="btn-secondary"> Explore Features </a>
+      </div>
+    </div>
+  </section>
 
-        <ul class="nav-links">
-          <li><a href="/" class="active">Home</a></li>
-          <li><a href="/pages/dashboard/">Dashboard</a></li>
-          <li><a href="/pages/vehicles/">Vehicles</a></li>
-          <li><a href="/pages/risk-analysis/">Risk Analysis</a></li>
-          <li><a href="/pages/about/">About</a></li>
-        </ul>
-      </nav>
-    </header>
+  <section class="features" id="features">
+    <h2>Our Key Features</h2>
 
-    <main>
-      <!-- Home Hero Section -->
-      <section class="hero">
-        <div class="hero-content">
-          <h1>Intelligent Fleet Safety Management</h1>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Vehicle Monitoring</h3>
+        <p>Track vehicle status and fleet activity.</p>
+        <a href="{% url 'vehicles' %}" class="feature-btn">
+          Manage Vehicles →
+        </a>
+      </div>
 
-          <p>
-            SafeHaul AI helps monitor vehicles, predict safety risks, and
-            improve fleet operations using AI.
-          </p>
+      <div class="feature-card">
+        <h3>AI Risk Prediction</h3>
+        <p>Identify potential vehicle safety risks.</p>
+        <a href="{% url 'risk-analysis' %}" class="feature-btn">
+          Analyze Risk →
+        </a>
+      </div>
 
-          <div class="hero-buttons">
-            <a href="/pages/dashboard/" class="btn-primary"> Get Started </a>
+      <div class="feature-card">
+        <h3>Fleet Analytics</h3>
+        <p>Understand fleet performance through data insights.</p>
+        <a href="{% url 'dashboard' %}" class="feature-btn">
+          View Dashboard →
+        </a>
+      </div>
 
-            <a href="#features" class="btn-secondary"> Explore Features </a>
-          </div>
-        </div>
-      </section>
+      <div class="feature-card">
+        <h3>Maintenance Management</h3>
+        <p>Monitor scheduled and overdue vehicle maintenance.</p>
+        <a href="{% url 'maintenance' %}" class="feature-btn">
+          Manage Maintenance →
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
 
-      <!-- Key Features Section -->
-      <section class="features" id="features">
-        <h2>Our Key Features</h2>
-
-        <div class="feature-grid">
-          <!-- Vehicle Monitoring -->
-          <div class="feature-card">
-            <h3>Vehicle Monitoring</h3>
-
-            <p>Track vehicle status and monitor fleet activity.</p>
-
-            <a href="/pages/vehicles/" class="feature-btn">
-              Manage Vehicles →
-            </a>
-          </div>
-
-          <!-- AI Risk Prediction -->
-          <div class="feature-card">
-            <h3>AI Risk Prediction</h3>
-
-            <p>Identify potential vehicle safety risks.</p>
-
-            <a href="/pages/risk-analysis/" class="feature-btn">
-              Analyze Risk →
-            </a>
-          </div>
-
-          <!-- Fleet Analytics -->
-          <div class="feature-card">
-            <h3>Fleet Analytics</h3>
-
-            <p>Understand fleet performance through data insights.</p>
-
-            <a href="/pages/dashboard/" class="feature-btn">
-              View Dashboard →
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-  </body>
-</html>
+{% endblock %}

@@ -16,13 +16,59 @@
         <div class="logo">SafeHaul AI</div>
 
         <ul class="nav-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/pages/dashboard/">Dashboard</a></li>
-          <li><a href="/pages/vehicles/">Vehicles</a></li>
           <li>
-            <a href="/pages/risk-analysis/" class="active"> Risk Analysis </a>
+            <a
+              href="{% url 'home' %}"
+              class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+            >
+              Home
+            </a>
           </li>
-          <li><a href="/pages/about/">About</a></li>
+
+          <li>
+            <a
+              href="{% url 'dashboard' %}"
+              class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+            >
+              Dashboard
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="{% url 'vehicles' %}"
+              class="{% if request.resolver_match.url_name == 'vehicles' %}active{% endif %}"
+            >
+              Vehicles
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="{% url 'risk-analysis' %}"
+              class="{% if request.resolver_match.url_name == 'risk-analysis' %}active{% endif %}"
+            >
+              Risk Analysis
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="{% url 'maintenance' %}"
+              class="{% if request.resolver_match.url_name == 'maintenance' %}active{% endif %}"
+            >
+              Maintenance
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="{% url 'about' %}"
+              class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+            >
+              About
+            </a>
+          </li>
         </ul>
       </nav>
     </header>

@@ -7,7 +7,7 @@ urlpatterns = [
     # Admin panel
     path('admin/', admin.site.urls),
 
-    # Vehicle REST API
+    # REST API
     path('api/', include('vehicles.urls')),
 
     # Home page
@@ -20,36 +20,35 @@ urlpatterns = [
     # Dashboard page
     path(
         'pages/dashboard/',
-        TemplateView.as_view(
-            template_name='pages/dashboard.html'
-        ),
+        TemplateView.as_view(template_name='pages/dashboard.html'),
         name='dashboard'
     ),
 
     # Vehicles page
     path(
         'pages/vehicles/',
-        TemplateView.as_view(
-            template_name='pages/vehicles.html'
-        ),
+        TemplateView.as_view(template_name='pages/vehicles.html'),
         name='vehicles'
     ),
 
     # Risk Analysis page
     path(
         'pages/risk-analysis/',
-        TemplateView.as_view(
-            template_name='pages/risk-analysis.html'
-        ),
+        TemplateView.as_view(template_name='pages/risk-analysis.html'),
         name='risk-analysis'
+    ),
+
+    # Maintenance page — NEW
+    path(
+        'pages/maintenance/',
+        TemplateView.as_view(template_name='pages/maintenance.html'),
+        name='maintenance'
     ),
 
     # About page
     path(
         'pages/about/',
-        TemplateView.as_view(
-            template_name='pages/about.html'
-        ),
+        TemplateView.as_view(template_name='pages/about.html'),
         name='about'
     ),
 ]

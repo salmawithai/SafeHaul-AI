@@ -53,12 +53,14 @@ async function loadDashboard() {
     ].join("-");
 
     // Maintenance due today or overdue
-    const maintenanceDue = vehicles.filter((vehicle) => {
+    const dueVehicles = vehicles.filter((vehicle) => {
       return (
         vehicle.next_maintenance_date &&
         vehicle.next_maintenance_date <= todayString
       );
-    }).length;
+    });
+
+    const maintenanceDue = dueVehicles.length;
 
     // Update dashboard cards
     document.getElementById("total-vehicles").textContent = total;
@@ -75,6 +77,7 @@ async function loadDashboard() {
 
     // Display vehicle risk table
     displayVehicleTable(vehicles);
+    displayMaintenanceTable(dueVehicles);
 
     // Create risk distribution chart
     createRiskChart(lowRisk, mediumRisk, highRisk, total);
@@ -222,4 +225,31 @@ function createRiskChart(low, medium, high, total) {
   });
 }
 
+function displayMaintenanceTable(vehicles) {
+  const tableBody = document.getElementById("maintenance-table-body");
+
+  tableBody.replaceChildren();
+
+  if (vehicles.length === 0) {
+    const row = tableBody.insertRow();
+    const cell = row.insertCell();
+
+    cell.colSpan = 4;
+    cell.textContent = "No maintenance due.";
+
+    return;
+  }
+
+  vehicles.forEach((vehicle) => {
+    const row = tableBody.insertRow();
+
+    row.insertCell().textContent = vehicle.vehicle_id;
+
+    row.insertCell().textContent = vehicle.vehicle_name;
+
+    row.insertCell().textContent = vehicle.status;
+
+    row.insertCell().textContent = vehicle.next_maintenance_date;
+  });
+}
 document.addEventListener("DOMContentLoaded", loadDashboard);

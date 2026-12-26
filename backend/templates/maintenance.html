@@ -1,0 +1,68 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Maintenance | SafeHaul AI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+
+  <body class="maintenance-page">
+    <main class="maintenance-container">
+      <h1>Maintenance Management</h1>
+      <p>Schedule and monitor vehicle maintenance.</p>
+
+      <!-- Summary Cards -->
+      <section class="maintenance-summary">
+        <div class="maintenance-card">
+          <h3>Total Records</h3>
+          <h2 id="total-records">0</h2>
+        </div>
+
+        <div class="maintenance-card">
+          <h3>Scheduled</h3>
+          <h2 id="scheduled-records">0</h2>
+        </div>
+
+        <div class="maintenance-card">
+          <h3>Completed</h3>
+          <h2 id="completed-records">0</h2>
+        </div>
+
+        <div class="maintenance-card">
+          <h3>Overdue</h3>
+          <h2 id="overdue-records">0</h2>
+        </div>
+      </section>
+
+      <!-- Maintenance Records Table -->
+      <section class="maintenance-table-section">
+        <h2>Maintenance Records</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Vehicle ID</th>
+              <th>Vehicle Name</th>
+              <th>Scheduled Date</th>
+              <th>Completed Date</th>
+              <th>Status</th>
+              <th>Service Notes</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="maintenance-table-body">
+            <tr>
+              <td colspan="7">Loading maintenance records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

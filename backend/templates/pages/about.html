@@ -1,3 +1,4 @@
+{% load static %}
 <!doctype html>
 <html lang="en">
   <head>
@@ -6,20 +7,27 @@
 
     <title>About | SafeHaul AI</title>
 
-    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
   </head>
 
   <body class="about-page">
     <!-- Navigation -->
+
     <nav class="navbar">
       <div class="logo">SafeHaul AI</div>
 
       <ul class="nav-links">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="dashboard.html">Dashboard</a></li>
-        <li><a href="vehicles.html">Vehicles</a></li>
-        <li><a href="risk-analysis.html">Risk Analysis</a></li>
-        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="{% url 'home' %}">Home</a></li>
+
+        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+
+        <li><a href="{% url 'vehicles' %}">Vehicles</a></li>
+
+        <li><a href="{% url 'risk-analysis' %}">Risk Analysis</a></li>
+
+        <li><a href="{% url 'maintenance' %}">Maintenance</a></li>
+
+        <li><a href="{% url 'about' %}">About</a></li>
       </ul>
     </nav>
 
