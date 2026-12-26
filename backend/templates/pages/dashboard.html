@@ -1,0 +1,114 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard | SafeHaul AI</title>
+
+    <link rel="stylesheet"
+      href="{% static 'css/style.css' %}?v=6" />
+  </head>
+
+  <body class="dashboard-page">
+    <header>
+      <nav class="navbar">
+        <div class="logo">SafeHaul AI</div>
+
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/pages/dashboard/" class="active">Dashboard</a></li>
+          <li><a href="/pages/vehicles/">Vehicles</a></li>
+          <li><a href="/pages/risk-analysis/">Risk Analysis</a></li>
+          <li><a href="/pages/about/">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="dashboard-page">
+      <h1>Fleet Dashboard</h1>
+      <p>Monitor your fleet safety and performance.</p>
+
+      <!-- Dashboard Statistics -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Vehicles</h3>
+          <h2 id="total-vehicles">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>Active Vehicles</h3>
+          <h2 id="active-vehicles">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>High Risk Vehicles</h3>
+          <h2 id="high-risk-vehicles">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>Maintenance Due</h3>
+          <h2 id="maintenance-due">0</h2>
+        </div>
+
+       <!-- Average Fleet Risk Score -->
+<div class="average-risk-card">
+  <div class="risk-card-icon">📊</div>
+
+  <div class="risk-card-content">
+    <h3>Average Fleet Risk Score</h3>
+    <h2 id="average-risk-score">0</h2>
+    <p>Overall fleet risk</p>
+  </div>
+</div>
+
+      <!-- Risk Distribution Chart -->
+      <section class="dashboard-charts">
+        <div class="chart-card">
+          <h2>Risk Distribution</h2>
+          <p>Vehicle distribution by risk level.</p>
+
+          <div class="chart-container">
+            <canvas id="riskChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vehicle Risk Monitoring Table -->
+      <section class="vehicle-risk-section">
+        <h2>Vehicle Risk Monitoring</h2>
+        <p>Monitor individual vehicle risk levels.</p>
+
+        <div class="risk-table-container">
+          <table class="risk-table">
+            <thead>
+              <tr>
+                <th>Vehicle ID</th>
+                <th>Vehicle Name</th>
+                <th>Status</th>
+                <th>Risk Score</th>
+                <th>Risk Level</th>
+              </tr>
+            </thead>
+
+            <tbody id="vehicle-risk-table-body">
+              <tr>
+                <td colspan="5">Loading vehicle data...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p id="dashboard-error" role="alert"></p>
+    </main>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+
+    <!-- Dashboard JavaScript -->
+    <script src="{% static 'js/dashboard.js' %}?v=4"></script>
+  </body>
+</html>

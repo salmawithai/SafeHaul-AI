@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Vehicles | SafeHaul AI</title>
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/vehicles.css" />
+  </head>
+
+  <body class="vehicles-page">
+    <header>
+      <nav class="navbar">
+        <div class="logo">SafeHaul AI</div>
+
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="vehicles.html" class="active">Vehicles</a></li>
+          <li><a href="risk-analysis.html">Risk Analysis</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="vehicles-page">
+      <!-- Vehicle Banner -->
+      <section class="vehicle-hero">
+        <div class="hero-content">
+          <span class="hero-tag">SAFEHAUL AI • FLEET CONTROL</span>
+          <h1>Vehicle Management</h1>
+          <p>Monitor, manage and track your fleet vehicles.</p>
+        </div>
+      </section>
+
+      <!-- Vehicle Form -->
+      <form id="vehicle-form" class="vehicle-form">
+        <h2 id="form-title">Add Vehicle</h2>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="vehicle-id">Vehicle ID</label>
+            <input
+              type="text"
+              id="vehicle-id"
+              placeholder="e.g. VH004"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="vehicle-name">Vehicle Name</label>
+            <input
+              type="text"
+              id="vehicle-name"
+              placeholder="e.g. Tata Truck"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="vehicle-status">Status</label>
+            <select id="vehicle-status" required>
+              <option value="Active">Active</option>
+              <option value="Maintenance">Maintenance</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="risk-level">Risk Level</label>
+            <select id="risk-level" required>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="vehicle-speed">Average Speed (km/h)</label>
+            <input
+              type="number"
+              id="vehicle-speed"
+              min="0"
+              step="any"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="vehicle-mileage">Distance Travelled (km)</label>
+            <input
+              type="number"
+              id="vehicle-mileage"
+              min="0"
+              step="any"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="vehicle-braking">Harsh Braking Events</label>
+            <input
+              type="number"
+              id="vehicle-braking"
+              min="0"
+              step="1"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-vehicle">Add Vehicle</button>
+
+          <button type="button" id="cancel-edit" hidden>Cancel</button>
+        </div>
+      </form>
+
+      <!-- Fleet Records -->
+      <section class="fleet-section">
+        <h2>Fleet Vehicles</h2>
+
+        <div class="search-container">
+          <label for="vehicle-search">Search Vehicles</label>
+          <input
+            type="text"
+            id="vehicle-search"
+            placeholder="Search by ID or name..."
+          />
+        </div>
+
+        <div class="filter-container">
+          <div>
+            <label for="status-filter">Status</label>
+            <select id="status-filter">
+              <option value="">All statuses</option>
+              <option value="Active">Active</option>
+              <option value="Maintenance">Maintenance</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="risk-filter">Risk Level</label>
+            <select id="risk-filter">
+              <option value="">All risk levels</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Vehicle ID</th>
+                <th>Vehicle Name</th>
+                <th>Status</th>
+                <th>Risk Level</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="vehicle-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="../js/vehicles.js"></script>
+  </body>
+</html>

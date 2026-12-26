@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Risk Analysis | SafeHaul AI</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="risk-analysis-page">
+    <header>
+      <nav class="navbar">
+        <div class="logo">SafeHaul AI</div>
+
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="vehicles.html">Vehicles</a></li>
+          <li><a href="risk-analysis.html" class="active">Risk Analysis</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="risk-page">
+      <section class="risk-header">
+        <h1>Vehicle Risk Analysis</h1>
+        <p>Analyze vehicle safety and identify potential risks.</p>
+      </section>
+
+      <form id="riskForm" class="risk-form-card">
+        <h2>Vehicle Information</h2>
+        <p class="form-description">
+          Select a vehicle and analyze its safety parameters.
+        </p>
+
+        <div class="risk-form-grid">
+          <div class="risk-field full-width">
+            <label for="vehicle-id">Select Vehicle</label>
+            <select id="vehicle-id" required>
+              <option value="">-- Select Vehicle --</option>
+            </select>
+          </div>
+
+          <div class="risk-field">
+            <label for="speed">Average Speed (km/h)</label>
+            <input
+              type="number"
+              id="speed"
+              min="0"
+              placeholder="e.g. 80"
+              required
+            />
+          </div>
+
+          <div class="risk-field">
+            <label for="mileage">Distance Travelled (km)</label>
+            <input
+              type="number"
+              id="mileage"
+              min="0"
+              placeholder="e.g. 5000"
+              required
+            />
+          </div>
+
+          <div class="risk-field full-width">
+            <label for="braking">Harsh Braking Events</label>
+            <input
+              type="number"
+              id="braking"
+              min="0"
+              placeholder="e.g. 5"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="analyze-btn">Analyze Risk</button>
+      </form>
+
+      <div id="risk-result" class="risk-result" hidden>
+        <h2>Risk Analysis Result</h2>
+        <p id="result-vehicle"></p>
+        <p id="result-score"></p>
+        <p id="result-level"></p>
+      </div>
+    </main>
+
+    <script src="../js/risk-analysis.js"></script>
+  </body>
+</html>

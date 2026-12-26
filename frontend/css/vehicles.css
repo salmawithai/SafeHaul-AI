@@ -1,0 +1,175 @@
+/* ==================================
+   SAFEHAUL AI - VEHICLE PAGE DESIGN
+================================== */
+
+/* Vehicle Management Banner */
+
+body.vehicles-page .vehicle-hero {
+  background: linear-gradient(120deg, #0f172a, #164e63, #0f172a) !important;
+
+  padding: 35px !important;
+  border-radius: 18px;
+  border: 1px solid #22d3ee;
+  box-shadow: 0 5px 20px rgba(34, 211, 238, 0.2);
+}
+
+/* Vehicle Management Title */
+
+body.vehicles-page .vehicle-hero h1 {
+  color: #67e8f9 !important;
+  font-size: 38px !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  text-shadow: 0 0 15px rgba(34, 211, 238, 0.5);
+}
+
+/* Hero Tag */
+
+body.vehicles-page .hero-tag {
+  color: #22d3ee !important;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* Hero Description */
+
+body.vehicles-page .vehicle-hero p {
+  color: #e2e8f0 !important;
+  font-size: 16px;
+}
+
+/* Fleet Vehicles Section */
+
+body.vehicles-page .fleet-section {
+  background: #0f172a !important;
+  border: 1px solid #334155;
+  border-radius: 18px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+/* Fleet Vehicles Title */
+
+body.vehicles-page .fleet-section h2 {
+  color: #38bdf8 !important;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  border-left: 5px solid #22d3ee;
+  padding-left: 14px;
+  margin-bottom: 22px;
+}
+
+/* Search Container */
+
+body.vehicles-page .search-container {
+  background: #1e293b !important;
+  padding: 18px !important;
+  border-radius: 14px;
+  border: 1px solid #334155;
+  margin-bottom: 18px;
+}
+
+/* Search Label */
+
+body.vehicles-page .search-container label {
+  color: #67e8f9 !important;
+  font-size: 16px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* Search Vehicle Input */
+
+body.vehicles-page #vehicle-search {
+  background: #0b1220 !important;
+  color: #ffffff !important;
+  border: 2px solid #38bdf8 !important;
+  border-radius: 10px !important;
+  padding: 13px 16px !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  font-size: 16px !important;
+}
+
+/* Placeholder */
+
+body.vehicles-page #vehicle-search::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+}
+
+/* Search Focus */
+
+body.vehicles-page #vehicle-search:focus {
+  outline: none !important;
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+}
+
+/* Filter Labels */
+
+body.vehicles-page .filter-container label {
+  color: #e2e8f0 !important;
+  font-weight: 600;
+}
+
+/* Filter Dropdowns */
+
+body.vehicles-page #status-filter,
+body.vehicles-page #risk-filter {
+  background: #1e293b !important;
+  color: #ffffff !important;
+  border: 1px solid #475569 !important;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* Add Vehicle Form */
+
+body.vehicles-page .vehicle-form {
+  background: #0f172a !important;
+  border: 1px solid #334155;
+  border-radius: 18px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+/* Add Vehicle Title */
+
+body.vehicles-page #form-title {
+  color: #67e8f9 !important;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+/* Form Labels */
+
+body.vehicles-page .vehicle-form label {
+  color: #e2e8f0 !important;
+}
+
+/* Form Inputs */
+
+body.vehicles-page .vehicle-form input,
+body.vehicles-page .vehicle-form select {
+  background: #1e293b !important;
+  color: #ffffff !important;
+  border: 1px solid #475569 !important;
+  border-radius: 8px;
+}
+
+/* Add Vehicle Button */
+
+body.vehicles-page #submit-vehicle {
+  background: linear-gradient(135deg, #0284c7, #0891b2) !important;
+
+  color: white !important;
+  border: none !important;
+  border-radius: 10px;
+  padding: 12px 25px;
+  font-weight: bold;
+  cursor: pointer;
+}

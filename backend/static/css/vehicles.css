@@ -1,0 +1,231 @@
+/* =========================
+   VEHICLE PAGE
+========================= */
+
+.vehicles-container {
+  width: 95%;
+  max-width: 1600px;
+  margin: 35px auto;
+  padding: 0 10px;
+}
+
+/* Page Heading */
+
+.vehicles-header {
+  margin-bottom: 25px;
+}
+
+.vehicles-header h1 {
+  font-size: 42px;
+  color: #38bdf8;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.vehicles-header p {
+  font-size: 17px;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+/* Form Section */
+
+.vehicle-form-section {
+  margin-bottom: 30px;
+}
+
+.vehicle-form-section h2,
+.vehicle-filters h2 {
+  color: #67e8f9;
+  font-size: 27px;
+  margin-bottom: 16px;
+}
+
+#vehicleForm {
+  background: linear-gradient(135deg, #17344b, #0c1d30);
+
+  padding: 28px;
+  border: 1px solid #287493;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Form Grid */
+
+#vehicleForm .form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+#vehicleForm .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+#vehicleForm label {
+  color: #e0f2fe;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Inputs */
+
+#vehicleForm input:not([type="hidden"]),
+#vehicleForm select,
+.filter-controls input,
+.filter-controls select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+
+  background: #102438;
+  color: #ffffff;
+
+  border: 1px solid #376581;
+  border-radius: 10px;
+
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+#vehicleForm input::placeholder,
+.filter-controls input::placeholder {
+  color: #94a3b8;
+}
+
+#vehicleForm input:focus,
+#vehicleForm select:focus,
+.filter-controls input:focus,
+.filter-controls select:focus {
+  border-color: #22d3ee;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.3);
+}
+
+#vehicleForm input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Buttons */
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+#save-btn {
+  background: linear-gradient(135deg, #06b6d4, #2563eb);
+
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+}
+
+#cancel-btn {
+  background: #475569;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 25px;
+  cursor: pointer;
+}
+
+/* Search and Filters */
+
+.vehicle-filters {
+  margin-top: 25px;
+  margin-bottom: 18px;
+}
+
+.filter-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-controls input {
+  flex: 2;
+  min-width: 220px;
+}
+
+.filter-controls select {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* Vehicle Table */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid #287493;
+  background: #102438;
+}
+
+.vehicle-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.vehicle-table th {
+  background: linear-gradient(135deg, #075985, #1d4ed8);
+
+  color: white;
+  padding: 15px;
+  text-align: left;
+}
+
+.vehicle-table td {
+  padding: 14px;
+  border-bottom: 1px solid #29465e;
+}
+
+.vehicle-table tbody tr {
+  background: #132b40;
+}
+
+.vehicle-table tbody tr:hover {
+  background: #1c3c55;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 1000px) {
+  #vehicleForm .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  #vehicleForm .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicles-header h1 {
+    font-size: 30px;
+  }
+
+  #vehicleForm {
+    padding: 18px;
+  }
+
+  .filter-controls {
+    flex-direction: column;
+  }
+}
