@@ -4,13 +4,18 @@ async function loadDashboard() {
   const errorElement = document.getElementById("dashboard-error");
 
   try {
-    const response = await fetch("/api/vehicles/");
+    // Fetch vehicles and maintenance records
+    const [vehicleResponse, maintenanceResponse] = await Promise.all([
+      fetch("/api/vehicles/"),
+      fetch("/api/maintenance/"),
+    ]);
 
-    if (!response.ok) {
-      throw new Error("Unable to load dashboard");
+    if (!vehicleResponse.ok || !maintenanceResponse.ok) {
+      throw new Error("Unable to load dashboard data");
     }
 
-    const vehicles = await response.json();
+    const vehicles = await vehicleResponse.json();
+    const maintenanceRecords = await maintenanceResponse.json();
 
     errorElement.textContent = "";
 
@@ -52,12 +57,39 @@ async function loadDashboard() {
       String(today.getDate()).padStart(2, "0"),
     ].join("-");
 
-    // Maintenance due today or overdue
-    const dueVehicles = vehicles.filter((vehicle) => {
-      return (
-        vehicle.next_maintenance_date &&
-        vehicle.next_maintenance_date <= todayString
+    // Filter pending maintenance that is due or overdue
+    const dueRecords = maintenanceRecords.filter((record) => {
+      const status = String(record.status || "")
+        .trim()
+        .toLowerCase();
+
+      // Exclude completed maintenance
+      if (status === "completed" || record.completed_date) {
+        return false;
+      }
+
+      return record.scheduled_date && record.scheduled_date <= todayString;
+    });
+
+    // Get unique vehicles with due maintenance
+    const dueVehicles = [];
+
+    vehicles.forEach((vehicle) => {
+      const matchingRecords = dueRecords.filter(
+        (record) => String(record.vehicle) === String(vehicle.id),
       );
+
+      if (matchingRecords.length > 0) {
+        // Select the earliest pending maintenance date
+        const nextDate = matchingRecords
+          .map((record) => record.scheduled_date)
+          .sort()[0];
+
+        dueVehicles.push({
+          ...vehicle,
+          next_maintenance_date: nextDate,
+        });
+      }
     });
 
     const maintenanceDue = dueVehicles.length;
@@ -71,11 +103,11 @@ async function loadDashboard() {
 
     document.getElementById("maintenance-due").textContent = maintenanceDue;
 
-    // Update average risk score card
+    // Update average risk score
     document.getElementById("average-risk-score").textContent =
       `${averageRisk.toFixed(1)}/100`;
 
-    // Display vehicle risk table
+    // Display vehicle and maintenance tables
     displayVehicleTable(vehicles);
     displayMaintenanceTable(dueVehicles);
 
@@ -110,6 +142,7 @@ function displayVehicleTable(vehicles) {
     row.insertCell().textContent = vehicle.vehicle_id;
     row.insertCell().textContent = vehicle.vehicle_name;
     row.insertCell().textContent = vehicle.status;
+
     row.insertCell().textContent = `${vehicle.risk_score}/100`;
 
     const riskCell = row.insertCell();
@@ -225,6 +258,7 @@ function createRiskChart(low, medium, high, total) {
   });
 }
 
+// Maintenance Due Vehicles Table
 function displayMaintenanceTable(vehicles) {
   const tableBody = document.getElementById("maintenance-table-body");
 
@@ -244,12 +278,11 @@ function displayMaintenanceTable(vehicles) {
     const row = tableBody.insertRow();
 
     row.insertCell().textContent = vehicle.vehicle_id;
-
     row.insertCell().textContent = vehicle.vehicle_name;
-
     row.insertCell().textContent = vehicle.status;
 
     row.insertCell().textContent = vehicle.next_maintenance_date;
   });
 }
+
 document.addEventListener("DOMContentLoaded", loadDashboard);
