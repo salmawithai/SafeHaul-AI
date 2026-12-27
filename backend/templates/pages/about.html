@@ -1,328 +1,394 @@
+{% extends "base.html" %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>About | SafeHaul AI</title>
+{% block title %}About | SafeHaul AI{% endblock %}
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
-  </head>
+{% block body_class %}about-page{% endblock %}
 
-  <body class="about-page">
-    <!-- Navigation -->
+{% block content %}
 
-    <nav class="navbar">
-      <div class="logo">SafeHaul AI</div>
+<!-- Hero Section -->
+<section class="sa-about-hero">
+  <span class="sa-about-badge">
+    INTELLIGENT FLEET SAFETY PLATFORM
+  </span>
 
-      <ul class="nav-links">
-        <li><a href="{% url 'home' %}">Home</a></li>
+  <h1>Smarter Fleet Safety with <span>SafeHaul AI</span></h1>
 
-        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+  <p>
+    An intelligent fleet management platform designed to transform vehicle
+    data into actionable safety insights, enabling proactive risk assessment
+    and smarter fleet management decisions.
+  </p>
 
-        <li><a href="{% url 'vehicles' %}">Vehicles</a></li>
+  <div class="sa-about-actions">
+    <a href="{% url 'dashboard' %}" class="sa-about-primary">
+      Explore Dashboard
+    </a>
 
-        <li><a href="{% url 'risk-analysis' %}">Risk Analysis</a></li>
+    <a href="{% url 'risk-analysis' %}" class="sa-about-secondary">
+      Analyze Vehicle Risk
+    </a>
+  </div>
+</section>
 
-        <li><a href="{% url 'maintenance' %}">Maintenance</a></li>
+<main class="sa-about-container">
 
-        <li><a href="{% url 'about' %}">About</a></li>
-      </ul>
-    </nav>
+  <!-- Platform Overview -->
+  <section class="sa-overview">
+    <div class="sa-section-label">PLATFORM OVERVIEW</div>
 
-    <!-- Hero Section -->
-    <section class="sa-about-hero">
-      <span class="sa-about-badge"> INTELLIGENT FLEET SAFETY PLATFORM </span>
+    <h2>Built for Smarter Fleet Operations</h2>
 
-      <h1>Smarter Fleet Safety with <span>SafeHaul AI</span></h1>
+    <p>
+      SafeHaul AI brings vehicle management, safety monitoring and risk
+      analysis into a unified digital workspace. The platform helps fleet
+      operators evaluate vehicle safety parameters, identify potential risks
+      and prioritize vehicles that require attention.
+    </p>
+
+    <p>
+      By combining structured vehicle data with automated risk scoring,
+      SafeHaul AI simplifies fleet monitoring and supports data-driven
+      operational decisions.
+    </p>
+  </section>
+
+  <!-- Mission and Vision -->
+  <section class="sa-about-grid">
+
+    <article class="sa-about-card">
+      <div class="sa-card-icon">🎯</div>
+
+      <h3>Our Mission</h3>
 
       <p>
-        An intelligent fleet management platform designed to transform vehicle
-        data into actionable safety insights, enabling proactive risk assessment
-        and smarter fleet management decisions.
+        To improve fleet safety through intelligent monitoring, automated
+        risk assessment and accessible vehicle analytics.
       </p>
+    </article>
 
-      <div class="sa-about-actions">
-        <a href="dashboard.html" class="sa-about-primary">
-          Explore Dashboard
-        </a>
+    <article class="sa-about-card">
+      <div class="sa-card-icon">🔭</div>
 
-        <a href="risk-analysis.html" class="sa-about-secondary">
-          Analyze Vehicle Risk
-        </a>
+      <h3>Our Vision</h3>
+
+      <p>
+        To build a smarter fleet management ecosystem where safety insights
+        help operators make informed and proactive decisions.
+      </p>
+    </article>
+
+  </section>
+
+  <!-- Core Capabilities -->
+  <section class="sa-about-section">
+
+    <div class="sa-section-label">PLATFORM CAPABILITIES</div>
+
+    <h2>Core Capabilities</h2>
+
+    <div class="sa-about-grid">
+
+      <article class="sa-about-card">
+        <div class="sa-card-icon">🚛</div>
+        <h3>Vehicle Monitoring</h3>
+        <p>
+          Manage vehicle records, operational status, average speed,
+          distance travelled and braking information from a centralized
+          interface.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <div class="sa-card-icon">🛡️</div>
+        <h3>Intelligent Risk Assessment</h3>
+        <p>
+          Evaluate vehicle safety parameters using automated, rule-based
+          risk scoring to identify potential safety concerns.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <div class="sa-card-icon">📊</div>
+        <h3>Fleet Analytics</h3>
+        <p>
+          Review fleet information through a centralized dashboard and
+          understand vehicle risk distribution and operational status.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <div class="sa-card-icon">⚡</div>
+        <h3>Automated Risk Scoring</h3>
+        <p>
+          Calculate risk scores based on vehicle speed, distance travelled
+          and braking parameters, and classify vehicles into risk
+          categories.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <div class="sa-card-icon">🗂️</div>
+        <h3>Vehicle Data Management</h3>
+        <p>
+          Add, update, search and manage vehicle information through an
+          interactive management interface.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <div class="sa-card-icon">🚦</div>
+        <h3>Risk Classification</h3>
+        <p>
+          Categorize vehicles into Low, Medium and High risk levels to
+          support better prioritization of safety actions.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <div class="sa-card-icon">🔧</div>
+        <h3>Maintenance Management</h3>
+        <p>
+          Schedule maintenance, track service records, identify overdue
+          maintenance and mark completed services.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="sa-about-section">
+
+    <div class="sa-section-label">SYSTEM WORKFLOW</div>
+
+    <h2>How SafeHaul AI Works</h2>
+
+    <p class="sa-section-description">
+      From vehicle data collection to actionable safety insights, the
+      platform follows a structured workflow.
+    </p>
+
+    <div class="sa-workflow">
+
+      <div class="sa-workflow-step">
+        <span class="sa-step-number">01</span>
+        <h3>Vehicle Data</h3>
+        <p>
+          Enter vehicle details, speed, distance and braking information.
+        </p>
       </div>
-    </section>
 
-    <main class="sa-about-container">
-      <!-- Platform Overview -->
-      <section class="sa-overview">
-        <div class="sa-section-label">PLATFORM OVERVIEW</div>
-
-        <h2>Built for Smarter Fleet Operations</h2>
-
+      <div class="sa-workflow-step">
+        <span class="sa-step-number">02</span>
+        <h3>Data Storage</h3>
         <p>
-          SafeHaul AI brings vehicle management, safety monitoring and risk
-          analysis into a unified digital workspace. The platform helps fleet
-          operators evaluate vehicle safety parameters, identify potential risks
-          and prioritize vehicles that require attention.
+          Vehicle and maintenance records are stored in the SQLite
+          database through the Django backend.
         </p>
+      </div>
 
+      <div class="sa-workflow-step">
+        <span class="sa-step-number">03</span>
+        <h3>Risk Evaluation</h3>
         <p>
-          By combining structured vehicle data with automated risk scoring,
-          SafeHaul AI simplifies fleet monitoring and supports data-driven
-          operational decisions.
+          The scoring engine evaluates vehicle safety parameters.
         </p>
-      </section>
+      </div>
 
-      <!-- Mission and Vision -->
-      <section class="sa-about-grid">
-        <article class="sa-about-card">
-          <div class="sa-card-icon">🎯</div>
-
-          <h3>Our Mission</h3>
-
-          <p>
-            To improve fleet safety through intelligent monitoring, automated
-            risk assessment and accessible vehicle analytics.
-          </p>
-        </article>
-
-        <article class="sa-about-card">
-          <div class="sa-card-icon">🔭</div>
-
-          <h3>Our Vision</h3>
-
-          <p>
-            To build a smarter fleet management ecosystem where safety insights
-            help operators make informed and proactive decisions.
-          </p>
-        </article>
-      </section>
-
-      <!-- Core Capabilities -->
-      <section class="sa-about-section">
-        <div class="sa-section-label">PLATFORM CAPABILITIES</div>
-
-        <h2>Core Capabilities</h2>
-
-        <div class="sa-about-grid">
-          <article class="sa-about-card">
-            <div class="sa-card-icon">🚛</div>
-            <h3>Vehicle Monitoring</h3>
-            <p>
-              Manage vehicle records, operational status, average speed,
-              distance travelled and braking information from a centralized
-              interface.
-            </p>
-          </article>
-
-          <article class="sa-about-card">
-            <div class="sa-card-icon">🛡️</div>
-            <h3>Intelligent Risk Assessment</h3>
-            <p>
-              Evaluate vehicle safety parameters using automated, rule-based
-              risk scoring to identify potential safety concerns.
-            </p>
-          </article>
-
-          <article class="sa-about-card">
-            <div class="sa-card-icon">📊</div>
-            <h3>Fleet Analytics</h3>
-            <p>
-              Review fleet information through a centralized dashboard and
-              understand vehicle risk distribution and operational status.
-            </p>
-          </article>
-
-          <article class="sa-about-card">
-            <div class="sa-card-icon">⚡</div>
-            <h3>Automated Risk Scoring</h3>
-            <p>
-              Calculate risk scores based on vehicle speed, distance travelled
-              and braking parameters, and classify vehicles into risk
-              categories.
-            </p>
-          </article>
-
-          <article class="sa-about-card">
-            <div class="sa-card-icon">🗂️</div>
-            <h3>Vehicle Data Management</h3>
-            <p>
-              Add, update, search and manage vehicle information through an
-              interactive management interface.
-            </p>
-          </article>
-
-          <article class="sa-about-card">
-            <div class="sa-card-icon">🚦</div>
-            <h3>Risk Classification</h3>
-            <p>
-              Categorize vehicles into Low, Medium and High risk levels to
-              support better prioritization of safety actions.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- How It Works -->
-      <section class="sa-about-section">
-        <div class="sa-section-label">SYSTEM WORKFLOW</div>
-
-        <h2>How SafeHaul AI Works</h2>
-
-        <p class="sa-section-description">
-          From vehicle data collection to actionable safety insights, the
-          platform follows a structured workflow.
-        </p>
-
-        <div class="sa-workflow">
-          <div class="sa-workflow-step">
-            <span class="sa-step-number">01</span>
-            <h3>Vehicle Data</h3>
-            <p>
-              Enter vehicle details, speed, distance and braking information.
-            </p>
-          </div>
-
-          <div class="sa-workflow-step">
-            <span class="sa-step-number">02</span>
-            <h3>Data Storage</h3>
-            <p>
-              Vehicle records are stored in the browser using Local Storage.
-            </p>
-          </div>
-
-          <div class="sa-workflow-step">
-            <span class="sa-step-number">03</span>
-            <h3>Risk Evaluation</h3>
-            <p>The scoring engine evaluates vehicle safety parameters.</p>
-          </div>
-
-          <div class="sa-workflow-step">
-            <span class="sa-step-number">04</span>
-            <h3>Risk Classification</h3>
-            <p>Vehicles are classified into Low, Medium or High risk.</p>
-          </div>
-
-          <div class="sa-workflow-step">
-            <span class="sa-step-number">05</span>
-            <h3>Fleet Insights</h3>
-            <p>Review results and fleet information through the dashboard.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Risk Classification -->
-      <section class="sa-about-section">
-        <div class="sa-section-label">SAFETY INTELLIGENCE</div>
-
-        <h2>Risk Classification System</h2>
-
-        <p class="sa-section-description">
-          The platform converts vehicle safety parameters into a structured risk
-          score.
-        </p>
-
-        <div class="sa-risk-grid">
-          <article class="sa-risk-card sa-low">
-            <h3>Low Risk</h3>
-            <strong>0 – 29</strong>
-            <p>Lower risk score based on the current evaluation parameters.</p>
-          </article>
-
-          <article class="sa-risk-card sa-medium">
-            <h3>Medium Risk</h3>
-            <strong>30 – 59</strong>
-            <p>Elevated risk score that may require further monitoring.</p>
-          </article>
-
-          <article class="sa-risk-card sa-high">
-            <h3>High Risk</h3>
-            <strong>60+</strong>
-            <p>Higher risk score indicating a need for priority review.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Technology Architecture -->
-      <section class="sa-about-section">
-        <div class="sa-section-label">SYSTEM ARCHITECTURE</div>
-
-        <h2>Technology Behind the Platform</h2>
-
-        <div class="sa-about-grid">
-          <article class="sa-about-card">
-            <h3>HTML5</h3>
-            <p>
-              Provides the structured interface for dashboards, forms and
-              vehicle records.
-            </p>
-          </article>
-
-          <article class="sa-about-card">
-            <h3>CSS3</h3>
-            <p>
-              Delivers responsive layouts, professional styling and visual
-              effects.
-            </p>
-          </article>
-
-          <article class="sa-about-card">
-            <h3>JavaScript</h3>
-            <p>
-              Powers interactive vehicle management, risk calculations and
-              dynamic page updates.
-            </p>
-          </article>
-
-          <article class="sa-about-card">
-            <h3>Local Storage</h3>
-            <p>
-              Preserves vehicle records in the browser across page navigation
-              and refreshes.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Platform Benefits -->
-      <section class="sa-about-section">
-        <div class="sa-section-label">PLATFORM VALUE</div>
-
-        <h2>Why SafeHaul AI?</h2>
-
-        <div class="sa-benefits">
-          <div>✓ Centralized vehicle management</div>
-          <div>✓ Automated safety risk evaluation</div>
-          <div>✓ Structured risk classification</div>
-          <div>✓ Data-driven fleet insights</div>
-          <div>✓ Simplified operational monitoring</div>
-          <div>✓ Interactive management dashboard</div>
-        </div>
-      </section>
-
-      <!-- Call to Action -->
-      <section class="sa-about-cta">
-        <h2>Explore the Fleet Safety Platform</h2>
-
+      <div class="sa-workflow-step">
+        <span class="sa-step-number">04</span>
+        <h3>Risk Classification</h3>
         <p>
-          Monitor vehicles, evaluate risk and explore fleet insights from one
-          unified workspace.
+          Vehicles are classified into Low, Medium or High risk.
         </p>
+      </div>
 
-        <div class="sa-about-actions">
-          <a href="dashboard.html" class="sa-about-primary"> Open Dashboard </a>
+      <div class="sa-workflow-step">
+        <span class="sa-step-number">05</span>
+        <h3>Fleet Insights</h3>
+        <p>
+          Review results and fleet information through the dashboard.
+        </p>
+      </div>
 
-          <a href="vehicles.html" class="sa-about-secondary">
-            Manage Vehicles
-          </a>
-        </div>
-      </section>
-    </main>
+    </div>
+  </section>
 
-    <footer class="sa-about-footer">
-      © 2026 SafeHaul AI | Intelligent Fleet Safety Management
-    </footer>
-  </body>
-</html>
+  <!-- Risk Classification -->
+  <section class="sa-about-section">
+
+    <div class="sa-section-label">SAFETY INTELLIGENCE</div>
+
+    <h2>Risk Classification System</h2>
+
+    <p class="sa-section-description">
+      The platform converts vehicle safety parameters into a structured
+      risk score.
+    </p>
+
+    <div class="sa-risk-grid">
+
+      <article class="sa-risk-card sa-low">
+        <h3>Low Risk</h3>
+        <strong>0 – 29</strong>
+        <p>
+          Lower risk score based on the current evaluation parameters.
+        </p>
+      </article>
+
+      <article class="sa-risk-card sa-medium">
+        <h3>Medium Risk</h3>
+        <strong>30 – 59</strong>
+        <p>
+          Elevated risk score that may require further monitoring.
+        </p>
+      </article>
+
+      <article class="sa-risk-card sa-high">
+        <h3>High Risk</h3>
+        <strong>60+</strong>
+        <p>
+          Higher risk score indicating a need for priority review.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Technology Architecture -->
+  <section class="sa-about-section">
+
+    <div class="sa-section-label">SYSTEM ARCHITECTURE</div>
+
+    <h2>Technology Behind the Platform</h2>
+
+    <div class="sa-about-grid">
+
+      <article class="sa-about-card">
+        <h3>HTML5</h3>
+        <p>
+          Provides the structured interface for dashboards, forms and
+          vehicle records.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <h3>CSS3</h3>
+        <p>
+          Delivers responsive layouts, professional styling and visual
+          effects.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <h3>JavaScript</h3>
+        <p>
+          Powers interactive vehicle management, API communication and
+          dynamic page updates.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <h3>Python</h3>
+        <p>
+          Implements backend business logic, risk evaluation and data
+          processing.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <h3>Django</h3>
+        <p>
+          Manages backend routing, database models, authentication and
+          reusable HTML templates.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <h3>Django REST Framework</h3>
+        <p>
+          Provides REST APIs for communication between the frontend and
+          backend.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <h3>SQLite</h3>
+        <p>
+          Stores vehicle information and maintenance records in a
+          relational database.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <h3>Chart.js</h3>
+        <p>
+          Visualizes fleet risk distribution and vehicle analytics
+          through interactive charts.
+        </p>
+      </article>
+
+      <article class="sa-about-card">
+        <h3>Git &amp; GitHub</h3>
+        <p>
+          Supports version control, source code management and project
+          portfolio hosting.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Platform Benefits -->
+  <section class="sa-about-section">
+
+    <div class="sa-section-label">PLATFORM VALUE</div>
+
+    <h2>Why SafeHaul AI?</h2>
+
+    <div class="sa-benefits">
+      <div>✓ Centralized vehicle management</div>
+      <div>✓ Automated safety risk evaluation</div>
+      <div>✓ Structured risk classification</div>
+      <div>✓ Data-driven fleet insights</div>
+      <div>✓ Simplified operational monitoring</div>
+      <div>✓ Interactive management dashboard</div>
+      <div>✓ Maintenance tracking</div>
+      <div>✓ REST API integration</div>
+    </div>
+
+  </section>
+
+  <!-- Call to Action -->
+  <section class="sa-about-cta">
+
+    <h2>Explore the Fleet Safety Platform</h2>
+
+    <p>
+      Monitor vehicles, evaluate risk and explore fleet insights from one
+      unified workspace.
+    </p>
+
+    <div class="sa-about-actions">
+
+      <a href="{% url 'dashboard' %}" class="sa-about-primary">
+        Open Dashboard
+      </a>
+
+      <a href="{% url 'vehicles' %}" class="sa-about-secondary">
+        Manage Vehicles
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="sa-about-footer">
+  © 2026 SafeHaul AI | Intelligent Fleet Safety Management
+</footer>
+
+{% endblock %}

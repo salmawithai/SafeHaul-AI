@@ -1,131 +1,69 @@
+{% extends "base.html" %}
 {% load static %}
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{% block title %}Maintenance | SafeHaul AI{% endblock %}
 
-    <title>Maintenance | SafeHaul AI</title>
+{% block body_class %}maintenance-page{% endblock %}
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4" />
-  </head>
+{% block content %}
 
-  <body class="maintenance-page">
-    <header>
-      <nav class="navbar">
-        <div class="logo">SafeHaul AI</div>
+<main class="maintenance-container">
+  <h1>Maintenance Management</h1>
+  <p>Schedule and monitor vehicle maintenance.</p>
 
-        <ul class="nav-links">
-          <li>
-            <a
-              href="{% url 'home' %}"
-              class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}"
-            >
-              Home
-            </a>
-          </li>
+  <!-- Summary Cards -->
+  <section class="maintenance-summary">
+    <div class="maintenance-card">
+      <h3>Total Records</h3>
+      <h2 id="total-records">0</h2>
+    </div>
 
-          <li>
-            <a
-              href="{% url 'dashboard' %}"
-              class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
-            >
-              Dashboard
-            </a>
-          </li>
+    <div class="maintenance-card">
+      <h3>Scheduled</h3>
+      <h2 id="scheduled-records">0</h2>
+    </div>
 
-          <li>
-            <a
-              href="{% url 'vehicles' %}"
-              class="{% if request.resolver_match.url_name == 'vehicles' %}active{% endif %}"
-            >
-              Vehicles
-            </a>
-          </li>
+    <div class="maintenance-card">
+      <h3>Completed</h3>
+      <h2 id="completed-records">0</h2>
+    </div>
 
-          <li>
-            <a
-              href="{% url 'risk-analysis' %}"
-              class="{% if request.resolver_match.url_name == 'risk-analysis' %}active{% endif %}"
-            >
-              Risk Analysis
-            </a>
-          </li>
+    <div class="maintenance-card">
+      <h3>Overdue</h3>
+      <h2 id="overdue-records">0</h2>
+    </div>
+  </section>
 
-          <li>
-            <a
-              href="{% url 'maintenance' %}"
-              class="{% if request.resolver_match.url_name == 'maintenance' %}active{% endif %}"
-            >
-              Maintenance
-            </a>
-          </li>
+  <!-- Maintenance Records Table -->
+  <section class="maintenance-table-section">
+    <h2>Maintenance Records</h2>
 
-          <li>
-            <a
-              href="{% url 'about' %}"
-              class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}"
-            >
-              About
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </header>
-    <main class="maintenance-container">
-      <h1>Maintenance Management</h1>
-      <p>Schedule and monitor vehicle maintenance.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Vehicle ID</th>
+          <th>Vehicle Name</th>
+          <th>Scheduled Date</th>
+          <th>Completed Date</th>
+          <th>Status</th>
+          <th>Service Notes</th>
+          <th>Action</th>
+        </tr>
+      </thead>
 
-      <!-- Summary Cards -->
-      <section class="maintenance-summary">
-        <div class="maintenance-card">
-          <h3>Total Records</h3>
-          <h2 id="total-records">0</h2>
-        </div>
+      <tbody id="maintenance-table-body">
+        <tr>
+          <td colspan="7">Loading maintenance records...</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
 
-        <div class="maintenance-card">
-          <h3>Scheduled</h3>
-          <h2 id="scheduled-records">0</h2>
-        </div>
+<div hidden>{% csrf_token %}</div>
 
-        <div class="maintenance-card">
-          <h3>Completed</h3>
-          <h2 id="completed-records">0</h2>
-        </div>
+{% endblock %}
 
-        <div class="maintenance-card">
-          <h3>Overdue</h3>
-          <h2 id="overdue-records">0</h2>
-        </div>
-      </section>
-
-      <!-- Maintenance Records Table -->
-      <section class="maintenance-table-section">
-        <h2>Maintenance Records</h2>
-
-        <table>
-          <thead>
-            <tr>
-              <th>Vehicle ID</th>
-              <th>Vehicle Name</th>
-              <th>Scheduled Date</th>
-              <th>Completed Date</th>
-              <th>Status</th>
-              <th>Service Notes</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-
-          <tbody id="maintenance-table-body">
-            <tr>
-              <td colspan="7">Loading maintenance records...</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-    </main>
-    <div hidden>{% csrf_token %}</div>
-    <script src="{% static 'js/maintenance.js' %}?v=6"></script>
-  </body>
-</html>
+{% block extra_js %}
+<script src="{% static 'js/maintenance.js' %}?v=6"></script>
+{% endblock %}

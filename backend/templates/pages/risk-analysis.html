@@ -1,182 +1,136 @@
+{% extends "base.html" %}
 {% load static %}
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Risk Analysis | SafeHaul AI</title>
+{% block title %}Risk Analysis | SafeHaul AI{% endblock %}
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=5" />
-  </head>
+{% block body_class %}risk-analysis-page{% endblock %}
 
-  <body class="risk-analysis-page">
-    <header>
-      <nav class="navbar">
-        <div class="logo">SafeHaul AI</div>
+{% block content %}
 
-        <ul class="nav-links">
-          <li>
-            <a
-              href="{% url 'home' %}"
-              class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}"
-            >
-              Home
-            </a>
-          </li>
+<main class="risk-page">
 
-          <li>
-            <a
-              href="{% url 'dashboard' %}"
-              class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
-            >
-              Dashboard
-            </a>
-          </li>
+  <section class="risk-header">
+    <h1>Vehicle Risk Analysis</h1>
+    <p>Analyze vehicle safety and identify potential risks.</p>
+  </section>
 
-          <li>
-            <a
-              href="{% url 'vehicles' %}"
-              class="{% if request.resolver_match.url_name == 'vehicles' %}active{% endif %}"
-            >
-              Vehicles
-            </a>
-          </li>
+  <!-- Vehicle Information Form -->
+  <form id="riskForm" class="risk-form-card">
+    {% csrf_token %}
 
-          <li>
-            <a
-              href="{% url 'risk-analysis' %}"
-              class="{% if request.resolver_match.url_name == 'risk-analysis' %}active{% endif %}"
-            >
-              Risk Analysis
-            </a>
-          </li>
+    <h2>Vehicle Information</h2>
 
-          <li>
-            <a
-              href="{% url 'maintenance' %}"
-              class="{% if request.resolver_match.url_name == 'maintenance' %}active{% endif %}"
-            >
-              Maintenance
-            </a>
-          </li>
+    <p class="form-description">
+      Select a vehicle and analyze its safety parameters.
+    </p>
 
-          <li>
-            <a
-              href="{% url 'about' %}"
-              class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}"
-            >
-              About
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </header>
+    <div class="risk-form-grid">
 
-    <main class="risk-page">
-      <section class="risk-header">
-        <h1>Vehicle Risk Analysis</h1>
-        <p>Analyze vehicle safety and identify potential risks.</p>
-      </section>
+      <div class="risk-field full-width">
+        <label for="vehicle-id">Select Vehicle</label>
 
-      <!-- Vehicle Information Form -->
-      <form id="riskForm" class="risk-form-card">
-        {% csrf_token %}
+        <select id="vehicle-id" required>
+          <option value="">-- Select Vehicle --</option>
+        </select>
+      </div>
 
-        <h2>Vehicle Information</h2>
+      <div class="risk-field">
+        <label for="speed">Average Speed (km/h)</label>
 
-        <p class="form-description">
-          Select a vehicle and analyze its safety parameters.
-        </p>
+        <input
+          type="number"
+          id="speed"
+          min="0"
+          step="any"
+          placeholder="e.g. 80"
+          required
+        />
+      </div>
 
-        <div class="risk-form-grid">
-          <div class="risk-field full-width">
-            <label for="vehicle-id">Select Vehicle</label>
+      <div class="risk-field">
+        <label for="mileage">Distance Travelled (km)</label>
 
-            <select id="vehicle-id" required>
-              <option value="">-- Select Vehicle --</option>
-            </select>
-          </div>
+        <input
+          type="number"
+          id="mileage"
+          min="0"
+          step="any"
+          placeholder="e.g. 5000"
+          required
+        />
+      </div>
 
-          <div class="risk-field">
-            <label for="speed">Average Speed (km/h)</label>
+      <div class="risk-field full-width">
+        <label for="braking">Harsh Braking Events</label>
 
-            <input
-              type="number"
-              id="speed"
-              min="0"
-              step="any"
-              placeholder="e.g. 80"
-              required
-            />
-          </div>
+        <input
+          type="number"
+          id="braking"
+          min="0"
+          step="1"
+          placeholder="e.g. 5"
+          required
+        />
+      </div>
 
-          <div class="risk-field">
-            <label for="mileage">Distance Travelled (km)</label>
+    </div>
 
-            <input
-              type="number"
-              id="mileage"
-              min="0"
-              step="any"
-              placeholder="e.g. 5000"
-              required
-            />
-          </div>
+    <button type="submit" class="analyze-btn">
+      Analyze Risk
+    </button>
 
-          <div class="risk-field full-width">
-            <label for="braking">Harsh Braking Events</label>
+  </form>
 
-            <input
-              type="number"
-              id="braking"
-              min="0"
-              step="1"
-              placeholder="e.g. 5"
-              required
-            />
-          </div>
-        </div>
+  <!-- Placeholder Before Analysis -->
+  <section id="risk-placeholder" class="risk-placeholder">
 
-        <button type="submit" class="analyze-btn">Analyze Risk</button>
-      </form>
+    <div class="placeholder-icon">◉</div>
 
-      <!-- Placeholder Before Analysis -->
-      <section id="risk-placeholder" class="risk-placeholder">
-        <div class="placeholder-icon">◉</div>
+    <h2>Risk Assessment</h2>
 
-        <h2>Risk Assessment</h2>
+    <p>
+      Select a vehicle and click Analyze Risk to view its safety score
+      and recommendations.
+    </p>
 
-        <p>
-          Select a vehicle and click Analyze Risk to view its safety score and
-          recommendations.
-        </p>
-      </section>
+  </section>
 
-      <!-- Risk Analysis Result -->
-      <section id="risk-result" class="risk-result" aria-live="polite" hidden>
-        <h2>Risk Analysis Result</h2>
+  <!-- Risk Analysis Result -->
+  <section
+    id="risk-result"
+    class="risk-result"
+    aria-live="polite"
+    hidden
+  >
 
-        <p id="result-vehicle"></p>
+    <h2>Risk Analysis Result</h2>
 
-        <div class="score-section">
-          <p>Risk Score</p>
-          <strong id="result-score"></strong>
-        </div>
+    <p id="result-vehicle"></p>
 
-        <div class="risk-progress">
-          <div id="risk-progress-fill"></div>
-        </div>
+    <div class="score-section">
+      <p>Risk Score</p>
+      <strong id="result-score"></strong>
+    </div>
 
-        <p id="result-level"></p>
+    <div class="risk-progress">
+      <div id="risk-progress-fill"></div>
+    </div>
 
-        <div class="recommendation-box">
-          <h3>Safety Recommendation</h3>
-          <p id="risk-recommendation"></p>
-        </div>
-      </section>
-    </main>
+    <p id="result-level"></p>
 
-    <script src="{% static 'js/risk-analysis.js' %}?v=5"></script>
-  </body>
-</html>
+    <div class="recommendation-box">
+      <h3>Safety Recommendation</h3>
+      <p id="risk-recommendation"></p>
+    </div>
+
+  </section>
+
+</main>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{% static 'js/risk-analysis.js' %}?v=5"></script>
+
+{% endblock %}
